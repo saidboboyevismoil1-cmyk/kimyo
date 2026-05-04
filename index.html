@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Kimyo AI Laboratoriya — virtual kimyoviy tajribalar o'tkazing, moddalarni qo'shing va reaksiyalarni kuzating." />
+    <title>Kimyo AI Laboratoriya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+
+    <!-- HEADER -->
+    <header id="appHeader">
+      <div class="header-left">
+        <span class="logo-icon">⚗️</span>
+        <div>
+          <h1>Kimyo Lab AI</h1>
+          <p class="header-subtitle">Virtual kimyoviy laboratoriya</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="search-container">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" placeholder="Modda qidirish..." autocomplete="off" />
+          <button id="clearSearch" class="clear-search-btn" style="display:none">✕</button>
+        </div>
+        <div class="stats-badge" id="reactionCount">
+          <span class="stats-icon">⚗️</span>
+          <span id="reactionCountNum">0</span> reaksiya
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+
+      <!-- LEFT SIDEBAR: Substances -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="tabs" id="tabGroup">
+            <button class="tab active" data-type="all">Barchasi</button>
+            <button class="tab" data-type="metal">Metal</button>
+            <button class="tab" data-type="acid">Kislota</button>
+            <button class="tab" data-type="base">Ishqor</button>
+            <button class="tab" data-type="salt">Tuz</button>
+            <button class="tab" data-type="indicator">Indikator</button>
+            <button class="tab" data-type="gas">Gaz</button>
+          </div>
+        </div>
+        <div class="substance-list" id="substanceList"></div>
+      </aside>
+
+      <!-- MAIN LAB AREA -->
+      <main class="lab-area" id="labArea">
+        
+        <!-- 3D Scene Wrapper -->
+        <div class="scene-3d-container" id="scene3d">
+          
+          <div class="reaction-result" id="reactionResult">
+            <div class="result-header">
+              <span class="result-category" id="resultCategory"></span>
+              <button class="result-close" id="resultClose">✕</button>
+            </div>
+            <div class="result-equation" id="resultEquation"></div>
+            <div class="result-message" id="resultMessage"></div>
+            <div class="result-footer">
+              <span class="result-temp" id="resultTemp"></span>
+              <span class="result-products" id="resultProducts"></span>
+            </div>
+          </div>
+
+          <!-- BEAKER SCENE -->
+          <div class="beaker-scene">
+            <div class="chips-area" id="chipsArea"></div>
+
+            <div class="beaker-wrapper" id="beakerWrapper">
+              <div class="drop-zone" id="dropZone">
+                <div class="drop-hint">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                  <span>Maddani tashlang</span>
+                </div>
+              </div>
+
+              <!-- FIRE EFFECT LAYER -->
+              <div id="fireContainer" class="fire-container"></div>
+
+              <!-- REALISTIC 3D BEAKER -->
+              <div class="realistic-beaker" id="beakerObject">
+                <!-- Back glass layer -->
+                <div class="beaker-back"></div>
+
+                <!-- Liquid -->
+                <div class="liquid-container" id="liquidContainer">
+                  <div class="liquid-base" id="liquidBase"></div>
+                  <div class="liquid-fill" id="liquidFill"></div>
+                  <div class="liquid-surface" id="liquidSurface"></div>
+                </div>
+
+                <!-- Particles layer (DOM instead of SVG) -->
+                <div class="particles-layer" id="bubblesGroup"></div>
+                <div class="particles-layer" id="particlesGroup" style="overflow: visible;"></div>
+                
+                <!-- Foam Layer (DOM) -->
+                <div class="dom-foam" id="foamLayer"></div>
+
+                <!-- Front glass layer & reflections -->
+                <div class="beaker-front"></div>
+                <div class="beaker-glare"></div>
+
+                <!-- Rim -->
+                <div class="beaker-rim"></div>
+                
+                <div id="fireContainer" class="fire-container"></div>
+                
+                <!-- Measurements -->
+                <div class="beaker-measurements">
+                   <div class="measure-line" style="bottom: 20%"><span>50</span></div>
+                   <div class="measure-line" style="bottom: 40%"><span>100</span></div>
+                   <div class="measure-line" style="bottom: 60%"><span>150</span></div>
+                   <div class="measure-line" style="bottom: 80%"><span>200</span></div>
+                </div>
+              </div>
+
+              <div class="beaker-glow" id="beakerGlow"></div>
+              
+              <div class="thermometer-container" id="thermometer">
+                <div class="thermometer-tube">
+                  <div class="thermometer-mercury" id="mercury"></div>
+                </div>
+                <div class="thermometer-value" id="tempDisplay">25°C</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-controls">
+          <button class="btn btn-react" id="reactBtn" disabled>
+            <span class="btn-icon">⚡</span> Reaksiya
+          </button>
+          <button class="btn btn-clear" id="clearBtn">
+            <span class="btn-icon">🧹</span> Tozalash
+          </button>
+          <button class="btn btn-info" id="infoBtn">
+            <span class="btn-icon">ℹ️</span>
+          </button>
+        </div>
+
+        <div class="keyboard-hint">
+          <span><span class="key-badge">MouseMove</span> 3D Aylantirish</span>
+          <span><span class="key-badge">Enter</span> Reaksiya</span>
+        </div>
+      </main>
+
+      <!-- RIGHT PANEL: Presets & Info -->
+      <aside class="right-panel" id="rightPanel">
+        <div class="panel-section" id="panelStats">
+          <h2 class="panel-title">🧫 Kolba Ma'lumoti</h2>
+          <div id="flaskStats" class="flask-stats">
+            <p class="log-empty">Kolba bo'sh</p>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2 class="panel-title">⚗️ Tayyor Namunalar</h2>
+          <p class="panel-desc">Bir bosish bilan mashhur reaksiyalarni yuklang va avtomatik ijro eting</p>
+          <div class="presets-grid" id="presetsGrid"></div>
+        </div>
+
+        <div class="panel-section" id="substanceInfoPanel" style="display:none">
+          <h2 class="panel-title">🔬 Modda Ma'lumoti</h2>
+          <div id="substanceInfoContent"></div>
+        </div>
+
+        <div class="panel-section">
+          <h2 class="panel-title">📊 Reaksiyalar Jurnali</h2>
+          <div class="reaction-log" id="reactionLog">
+            <p class="log-empty">Hali hech qanday reaksiya o'tkazilmadi</p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Substance Info Modal -->
+    <div class="modal-overlay" id="modalOverlay" style="display:none">
+      <div class="modal" id="substanceModal">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

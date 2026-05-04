@@ -1,0 +1,665 @@
+export const substances = [
+  // ========= METALLAR =========
+  {
+    id: "na",
+    name: "Natriy",
+    formula: "Na",
+    color: "#94a3b8",
+    state: "solid",
+    type: "metal",
+    molarMass: 23,
+    emoji: "🪨",
+    description: "Yumshoq ishqoriy metall. Suv bilan portlash bilan reaksiyaga kirishadi. Pichoq bilan kesish mumkin.",
+    ph: null,
+    danger: 3
+  },
+  {
+    id: "k",
+    name: "Kaliy",
+    formula: "K",
+    color: "#a1a1aa",
+    state: "solid",
+    type: "metal",
+    molarMass: 39,
+    emoji: "🪨",
+    description: "Natriyga o'xshash, lekin undan ham faolroq metall. Suv bilan binafsha rang alanga bilan yonadi.",
+    ph: null,
+    danger: 4
+  },
+  {
+    id: "fe",
+    name: "Temir",
+    formula: "Fe",
+    color: "#71717a",
+    state: "solid",
+    type: "metal",
+    molarMass: 56,
+    emoji: "⚙️",
+    description: "Eng keng tarqalgan metall. Zanglaydi. Kislotalar bilan reaksiyaga kirishadi.",
+    ph: null,
+    danger: 0
+  },
+  {
+    id: "cu",
+    name: "Mis",
+    formula: "Cu",
+    color: "#b45309",
+    state: "solid",
+    type: "metal",
+    molarMass: 63.5,
+    emoji: "🔶",
+    description: "Yaltiroq qizg'ish metall. Elektrni yaxshi o'tkazadi. Zangori rang bilan xarakterlanadi.",
+    ph: null,
+    danger: 0
+  },
+  {
+    id: "zn",
+    name: "Rux",
+    formula: "Zn",
+    color: "#a8a29e",
+    state: "solid",
+    type: "metal",
+    molarMass: 65,
+    emoji: "⬜",
+    description: "Kumush rangli metall. Kislotalarda eriydi va vodorod ajraladi.",
+    ph: null,
+    danger: 0
+  },
+  {
+    id: "mg",
+    name: "Magniy",
+    formula: "Mg",
+    color: "#e2e8f0",
+    state: "solid",
+    type: "metal",
+    molarMass: 24,
+    emoji: "✨",
+    description: "Yengil metall. Yonganda juda yorqin oq rangda yonadi.",
+    ph: null,
+    danger: 1
+  },
+  {
+    id: "al",
+    name: "Alyuminiy",
+    formula: "Al",
+    color: "#cbd5e1",
+    state: "solid",
+    type: "metal",
+    molarMass: 27,
+    emoji: "🔩",
+    description: "Yengil va mustahkam metall. Oksid pardasi bilan himoyalangan. Amfoterik xossaga ega.",
+    ph: null,
+    danger: 0
+  },
+  {
+    id: "ca",
+    name: "Kalsiy",
+    formula: "Ca",
+    color: "#d4d4d8",
+    state: "solid",
+    type: "metal",
+    molarMass: 40,
+    emoji: "🦴",
+    description: "Ishqoriy-yer metall. Suyaklar va tishlar tarkibida mavjud. Suv bilan sekin reaksiyaga kirishadi.",
+    ph: null,
+    danger: 1
+  },
+  {
+    id: "pb",
+    name: "Qo'rg'oshin",
+    formula: "Pb",
+    color: "#6b7280",
+    state: "solid",
+    type: "metal",
+    molarMass: 207,
+    emoji: "⚫",
+    description: "Og'ir zaharli metall. Yumshoq va egiluvchan. Akkumulyatorlarda qo'llaniladi.",
+    ph: null,
+    danger: 2
+  },
+  {
+    id: "ag",
+    name: "Kumush",
+    formula: "Ag",
+    color: "#c0c0c0",
+    state: "solid",
+    type: "metal",
+    molarMass: 108,
+    emoji: "🪙",
+    description: "Qimmatbaho metall. Eng yaxshi elektr o'tkazuvchi. Zararsizlantirish xossasiga ega.",
+    ph: null,
+    danger: 0
+  },
+
+  // ========= KISLOTALAR =========
+  {
+    id: "hcl",
+    name: "Xlorid kislotasi",
+    formula: "HCl",
+    color: "#f8fafc",
+    state: "liquid",
+    type: "acid",
+    molarMass: 36.5,
+    emoji: "🧪",
+    description: "Kuchli bir asosli kislota. Metallar bilan faol reaksiyaga kirishadi. Oshqozon suyuqligining asosiy komponenti.",
+    ph: 1,
+    danger: 2
+  },
+  {
+    id: "h2so4",
+    name: "Sulfat kislotasi",
+    formula: "H₂SO₄",
+    color: "#fef3c7",
+    state: "liquid",
+    type: "acid",
+    molarMass: 98,
+    emoji: "⚠️",
+    description: "Kuchli ikki asosli kislota. Namlikni kuchli yutadi. 'Kimyoning qirolicha'si deb ham ataladi.",
+    ph: 0.5,
+    danger: 4
+  },
+  {
+    id: "hno3",
+    name: "Nitrat kislotasi",
+    formula: "HNO₃",
+    color: "#fef9c3",
+    state: "liquid",
+    type: "acid",
+    molarMass: 63,
+    emoji: "💛",
+    description: "Kuchli oksidlovchi kislota. Misni ham eritadi. Sariq tutun chiqaradi.",
+    ph: 1,
+    danger: 4
+  },
+  {
+    id: "ch3cooh",
+    name: "Sirka kislotasi",
+    formula: "CH₃COOH",
+    color: "#f0fdf4",
+    state: "liquid",
+    type: "acid",
+    molarMass: 60,
+    emoji: "🍋",
+    description: "Zaif organik kislota. Sirkada mavjud. O'tkir hidli.",
+    ph: 3,
+    danger: 1
+  },
+  {
+    id: "h3po4",
+    name: "Fosfor kislotasi",
+    formula: "H₃PO₄",
+    color: "#f0f9ff",
+    state: "liquid",
+    type: "acid",
+    molarMass: 98,
+    emoji: "🧫",
+    description: "O'rta kuchli uch asosli kislota. Coca-Cola tarkibida mavjud. O'g'itlar ishlab chiqarishda ishlatiladi.",
+    ph: 2,
+    danger: 1
+  },
+  {
+    id: "h2co3",
+    name: "Karbonat kislota",
+    formula: "H₂CO₃",
+    color: "#f0f9ff",
+    state: "liquid",
+    type: "acid",
+    molarMass: 62,
+    emoji: "🫧",
+    description: "Zaif kislota. Gazlangan ichimliklar tarkibida mavjud. Yomg'ir suvida ham bo'ladi.",
+    ph: 4,
+    danger: 0
+  },
+
+  // ========= ISHQORLAR =========
+  {
+    id: "naoh",
+    name: "Natriy gidroksid",
+    formula: "NaOH",
+    color: "#f1f5f9",
+    state: "liquid",
+    type: "base",
+    molarMass: 40,
+    emoji: "🫧",
+    description: "Kuchli ishqor. 'O'yuvchi natriy' nomi bilan ham mashhur. Sovunlar ishlab chiqarishda qo'llaniladi.",
+    ph: 14,
+    danger: 3
+  },
+  {
+    id: "koh",
+    name: "Kaliy gidroksid",
+    formula: "KOH",
+    color: "#f1f5f9",
+    state: "liquid",
+    type: "base",
+    molarMass: 56,
+    emoji: "🫧",
+    description: "Kuchli ishqor. Suyuq sovun ishlab chiqarishda foydalaniladi.",
+    ph: 14,
+    danger: 3
+  },
+  {
+    id: "caoh2",
+    name: "Kalsiy gidroksid",
+    formula: "Ca(OH)₂",
+    color: "#fdfdfd",
+    state: "liquid",
+    type: "base",
+    molarMass: 74,
+    emoji: "🏗️",
+    description: "So'ndirilgan ohak. Qurilishda va suvni tozalashda ishlatiladi.",
+    ph: 12,
+    danger: 1
+  },
+  {
+    id: "nh3",
+    name: "Ammiak",
+    formula: "NH₃",
+    color: "#dbeafe",
+    state: "gas",
+    type: "base",
+    molarMass: 17,
+    emoji: "💨",
+    description: "Zaif asos xossasiga ega gaz. O'tkir hidi bor. O'g'itlar ishlab chiqarishda muhim.",
+    ph: 11,
+    danger: 2
+  },
+  {
+    id: "ba_oh_2",
+    name: "Bariy gidroksid",
+    formula: "Ba(OH)₂",
+    color: "#f5f5f5",
+    state: "solid",
+    type: "base",
+    molarMass: 171,
+    emoji: "🔬",
+    description: "Kuchli ishqor. Zaharli! Analitik kimyoda qo'llaniladi.",
+    ph: 13,
+    danger: 3
+  },
+
+  // ========= TUZLAR =========
+  {
+    id: "nacl",
+    name: "Osh tuzi",
+    formula: "NaCl",
+    color: "#ffffff",
+    state: "solid",
+    type: "salt",
+    molarMass: 58.5,
+    emoji: "🧂",
+    description: "Eng keng tarqalgan tuz. Ovqat tamini beradi. Dengiz suvining asosiy komponenti.",
+    ph: 7,
+    danger: 0
+  },
+  {
+    id: "cuso4",
+    name: "Mis kuporosi",
+    formula: "CuSO₄",
+    color: "#0284c7",
+    state: "solid",
+    type: "salt",
+    molarMass: 160,
+    emoji: "🔵",
+    description: "Ochiq ko'k rangli kristallar. Qishloq xo'jaligida zararkunandalardan himoya qilishda qo'llaniladi.",
+    ph: null,
+    danger: 1
+  },
+  {
+    id: "agno3",
+    name: "Kumush nitrat",
+    formula: "AgNO₃",
+    color: "#e2e8f0",
+    state: "solid",
+    type: "salt",
+    molarMass: 170,
+    emoji: "⚪",
+    description: "Lyapis deb ham ataladi. Fotosuratlarda ishlatilgan. Terini qoraytirib qo'yadi.",
+    ph: null,
+    danger: 2
+  },
+  {
+    id: "ki",
+    name: "Kaliy yodid",
+    formula: "KI",
+    color: "#ffffff",
+    state: "solid",
+    type: "salt",
+    molarMass: 166,
+    emoji: "🟤",
+    description: "Oq rangli tuz. Kimyoviy tajribalarda keng qo'llaniladi. Yod tarkibli.",
+    ph: null,
+    danger: 0
+  },
+  {
+    id: "baco3",
+    name: "Bariy karbonat",
+    formula: "BaCO₃",
+    color: "#fafafa",
+    state: "solid",
+    type: "salt",
+    molarMass: 197,
+    emoji: "⬜",
+    description: "Oq rangli cho'kma tuz. Zaharli! Shisha ishlab chiqarishda qo'llaniladi.",
+    ph: null,
+    danger: 2
+  },
+  {
+    id: "fecl3",
+    name: "Temir (III) xlorid",
+    formula: "FeCl₃",
+    color: "#ca8a04",
+    state: "solid",
+    type: "salt",
+    molarMass: 162,
+    emoji: "🟡",
+    description: "Sariq-qo'ng'ir rangli tuz. Suvni tozalashda va PCB tayyorlashda qo'llaniladi.",
+    ph: null,
+    danger: 1
+  },
+  {
+    id: "na2co3",
+    name: "Soda",
+    formula: "Na₂CO₃",
+    color: "#f8fafc",
+    state: "solid",
+    type: "salt",
+    molarMass: 106,
+    emoji: "🫧",
+    description: "Natriy karbonat — kir yuvish sodasi. Shisha ishlab chiqarishda va tozalashda qo'llaniladi.",
+    ph: 11,
+    danger: 0
+  },
+  {
+    id: "nahco3",
+    name: "Osh sodasi",
+    formula: "NaHCO₃",
+    color: "#fefce8",
+    state: "solid",
+    type: "salt",
+    molarMass: 84,
+    emoji: "🧁",
+    description: "Natriy bikarbonat. Pishiriqda va dori-darmonlarda qo'llaniladi. Kislotalar bilan CO₂ gazi hosil qiladi.",
+    ph: 8.5,
+    danger: 0
+  },
+  {
+    id: "kmno4",
+    name: "Kaliy permanganat",
+    formula: "KMnO₄",
+    color: "#7c3aed",
+    state: "solid",
+    type: "salt",
+    molarMass: 158,
+    emoji: "🟣",
+    description: "Kuchli oksidlovchi. Quyuq binafsha rangli kristallar. Tibbiyotda dezinfeksiya uchun qo'llaniladi.",
+    ph: null,
+    danger: 2
+  },
+  {
+    id: "feso4",
+    name: "Temir kuporos",
+    formula: "FeSO₄",
+    color: "#65a30d",
+    state: "solid",
+    type: "salt",
+    molarMass: 152,
+    emoji: "🟢",
+    description: "Yashil rangli kristallar. Qon kamlik davolanishida va bo'yoqlarda qo'llaniladi.",
+    ph: null,
+    danger: 1
+  },
+  {
+    id: "pbno3_2",
+    name: "Qo'rg'oshin nitrat",
+    formula: "Pb(NO₃)₂",
+    color: "#e5e7eb",
+    state: "solid",
+    type: "salt",
+    molarMass: 331,
+    emoji: "⚠️",
+    description: "Zaharli oq rangli tuz. Cho'kma reaksiyalarida ko'p qo'llaniladi.",
+    ph: null,
+    danger: 3
+  },
+
+  // ========= OKSIDLAR =========
+  {
+    id: "cao",
+    name: "So'ndirilmagan ohak",
+    formula: "CaO",
+    color: "#fafaf9",
+    state: "solid",
+    type: "oxide",
+    molarMass: 56,
+    emoji: "🔥",
+    description: "Kalsiy oksid. Suv bilan qattiq reaksiyaga kirishib, issiqlik ajratadi. Qurilishda qo'llaniladi.",
+    ph: null,
+    danger: 2
+  },
+  {
+    id: "fe2o3",
+    name: "Temir (III) oksid",
+    formula: "Fe₂O₃",
+    color: "#b91c1c",
+    state: "solid",
+    type: "oxide",
+    molarMass: 160,
+    emoji: "🟫",
+    description: "Qizil zang. Tabiiy holatda gematit minerali sifatida uchraydi.",
+    ph: null,
+    danger: 0
+  },
+  {
+    id: "mno2",
+    name: "Marganes dioksid",
+    formula: "MnO₂",
+    color: "#292524",
+    state: "solid",
+    type: "oxide",
+    molarMass: 87,
+    emoji: "⚫",
+    description: "Qora rangli kukunsimon modda. Batareyalarda va katalizator sifatida qo'llaniladi.",
+    ph: null,
+    danger: 1
+  },
+
+  // ========= NEYTRAL VA BOSHQALAR =========
+  {
+    id: "h2o",
+    name: "Suv",
+    formula: "H₂O",
+    color: "#bfdbfe",
+    state: "liquid",
+    type: "neutral",
+    molarMass: 18,
+    emoji: "💧",
+    description: "Hayotiy muhim suyuqlik. Universal erituvchi. Barcha tirik organizmlar uchun zarur.",
+    ph: 7,
+    danger: 0
+  },
+  {
+    id: "h2o2",
+    name: "Vodorod peroksid",
+    formula: "H₂O₂",
+    color: "#dbeafe",
+    state: "liquid",
+    type: "neutral",
+    molarMass: 34,
+    emoji: "🫧",
+    description: "Kuchli oksidlovchi. Dezinfeksiya qilishda va sochni oqartishda qo'llaniladi.",
+    ph: 6,
+    danger: 1
+  },
+  {
+    id: "c2h5oh",
+    name: "Etanol (Spirt)",
+    formula: "C₂H₅OH",
+    color: "#fef3c7",
+    state: "liquid",
+    type: "neutral",
+    molarMass: 46,
+    emoji: "🍷",
+    description: "Etil spirti. Dezinfeksiyada, yoqilg'i va ichimlik sifatida qo'llaniladi. Yonuvchan!",
+    ph: 7,
+    danger: 2
+  },
+  {
+    id: "c6h12o6",
+    name: "Glyukoza",
+    formula: "C₆H₁₂O₆",
+    color: "#fef9c3",
+    state: "solid",
+    type: "neutral",
+    molarMass: 180,
+    emoji: "🍬",
+    description: "Oddiy shakar (monosaxarid). Organizm uchun asosiy energiya manbai.",
+    ph: 7,
+    danger: 0
+  },
+
+  // ========= INDIKATORLAR =========
+  {
+    id: "phenolphthalein",
+    name: "Fenolftalein",
+    formula: "C₂₀H₁₄O₄",
+    color: "rgba(255, 255, 255, 0.5)",
+    state: "liquid",
+    type: "indicator",
+    molarMass: 318,
+    emoji: "🩷",
+    description: "Ishqoriy muhitda pushti rangga kiruvchi indikator. Kislotada rangsiz.",
+    ph: null,
+    danger: 0
+  },
+  {
+    id: "litmus",
+    name: "Lakmus",
+    formula: "Lakmus",
+    color: "#818cf8",
+    state: "liquid",
+    type: "indicator",
+    molarMass: null,
+    emoji: "🟣",
+    description: "Klassik indikator. Kislotada qizil, ishqorda ko'k rangga kiradi.",
+    ph: null,
+    danger: 0
+  },
+  {
+    id: "methyl_orange",
+    name: "Metil to'q sariq",
+    formula: "C₁₄H₁₄N₃NaO₃S",
+    color: "#f97316",
+    state: "liquid",
+    type: "indicator",
+    molarMass: 327,
+    emoji: "🟠",
+    description: "Kislotada qizil, ishqorda sariq rangga kiruvchi indikator.",
+    ph: null,
+    danger: 0
+  },
+
+  // ========= GAZLAR =========
+  {
+    id: "co2",
+    name: "Karbonat angidrid",
+    formula: "CO₂",
+    color: "rgba(255,255,255,0.1)",
+    state: "gas",
+    type: "gas",
+    molarMass: 44,
+    emoji: "💨",
+    description: "Rangsiz gaz. Gazlangan ichimliklar tarkibida mavjud. Issiqxona effektining sababi.",
+    ph: null,
+    danger: 0
+  },
+  {
+    id: "o2",
+    name: "Kislorod",
+    formula: "O₂",
+    color: "rgba(200,230,255,0.2)",
+    state: "gas",
+    type: "gas",
+    molarMass: 32,
+    emoji: "🌬️",
+    description: "Hayot uchun zarur gaz. Havoning 21% ni tashkil etadi. Yonishni qo'llab-quvvatlaydi.",
+    ph: null,
+    danger: 0
+  },
+  {
+    id: "h2",
+    name: "Vodorod",
+    formula: "H₂",
+    color: "rgba(200,230,255,0.15)",
+    state: "gas",
+    type: "gas",
+    molarMass: 2,
+    emoji: "💨",
+    description: "Eng yengil gaz. Yonuvchan va portlovchi. Kelajakning yoqilg'isi deb ataladi.",
+    ph: null,
+    danger: 3
+  },
+  {
+    id: "cl2",
+    name: "Xlor",
+    formula: "Cl₂",
+    color: "#86efac",
+    state: "gas",
+    type: "gas",
+    molarMass: 71,
+    emoji: "☣️",
+    description: "Sariq-yashil rangli zaharli gaz. Suvni dezinfeksiya qilishda qo'llaniladi.",
+    ph: null,
+    danger: 4
+  },
+  {
+    id: "n2",
+    name: "Azot",
+    formula: "N₂",
+    color: "rgba(200,210,255,0.1)",
+    state: "gas",
+    type: "gas",
+    molarMass: 28,
+    emoji: "🌀",
+    description: "Havoning 78% ini tashkil etadi. Inert gaz. Suyuq azot -196°C da qaynatadi.",
+    ph: null,
+    danger: 0
+  }
+];
+
+// Type labels in Uzbek
+export const typeLabels = {
+  metal: "Metall",
+  acid: "Kislota",
+  base: "Ishqor",
+  salt: "Tuz",
+  neutral: "Neytral",
+  indicator: "Indikator",
+  gas: "Gaz",
+  oxide: "Oksid"
+};
+
+// State labels in Uzbek
+export const stateLabels = {
+  solid: "Qattiq",
+  liquid: "Suyuqlik",
+  gas: "Gaz"
+};
+
+// Danger level labels
+export const dangerLabels = {
+  0: "Xavfsiz",
+  1: "Kam xavfli",
+  2: "O'rta xavfli",
+  3: "Xavfli",
+  4: "Juda xavfli"
+};
+
+// Danger level colors
+export const dangerColors = {
+  0: "#22c55e",
+  1: "#84cc16",
+  2: "#eab308",
+  3: "#f97316",
+  4: "#ef4444"
+};
